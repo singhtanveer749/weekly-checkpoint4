@@ -1,0 +1,138 @@
+{
+	"info": {
+		"_postman_id": "c1f7b8d4-5ea7-4e38-92f7-f316279f041b",
+		"name": "Checkpoint 4_School_Students_Registration_API",
+		"description": "Pre-configured REST API requests for verifying the School Students Registration Express/MongoDB backend with JWT Authentication (Weekly Checkpoint 4).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Register Student",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Tanveer Singh\",\n  \"email\": \"ts19.in@gmail.com\",\n  \"contactNumber\": \"0225222244\",\n  \"gender\": \"Male\",\n  \"password\": \"mypassword123\",\n  \"confirmPassword\": \"mypassword123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				},
+				"description": "Registers a new student account in the JSON database."
+			},
+			"response": []
+		},
+		{
+			"name": "Login Student",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var responseData = pm.response.json();",
+							"if (responseData.success && responseData.token) {",
+							"    pm.collectionVariables.set(\"jwt_token\", responseData.token);",
+							"    console.log(\"[Postman] JWT Token successfully saved to collection variables: \" + responseData.token);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"ts19.in@gmail.com\",\n  \"password\": \"mypassword123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5000/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				},
+				"description": "Verifies password hashes and returns a JWT token."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Student Profile (Protected Route)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{jwt_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/auth/profile",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"auth",
+						"profile"
+					]
+				},
+				"description": "A protected API endpoint that parses and verifies the Bearer JWT token in the Authorization header to return parsed student profile data."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "jwt_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
